@@ -16,6 +16,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final JwtService jwtService;
+    private final SocialLoginSuccessHandler socialLoginSuccessHandler;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -27,7 +28,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth ->
                         auth.requestMatchers("/api/auth/**","/error").permitAll()
                                 .anyRequest().authenticated()
-                );
+                )
+                .oauth2Login(oauth -> oauth.successHandler(socialLoginSuccessHandler))
+        ;
 
         return http.build();
     }
